@@ -1,0 +1,31 @@
+---
+services:
+  whostname:
+    image: jcsgg/whostname:0.0.5
+    environment:
+      - PHYSICAL_HOSTNAME={{.Node.Hostname}}
+    networks:
+      - traefik-teste
+    deploy:
+      replicas: 2
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.whostname.rule=Host(`whostname.swarm.localhost`)"
+        - "traefik.http.routers.whostname.entrypoints=websecure"
+        - "traefik.http.services.whostname.loadbalancer.server.port=8080"
+        # - "traefik.http.services.whostname.loadBalancer.sticky.cookie=true"
+        # - "traefik.http.services.whostname.loadBalancer.sticky.cookie.name=whostname_cookie"
+        # - "traefik.http.services.whostname.loadBalancer.sticky.cookie.httponly=true"
+        # - "traefik.http.services.whostname.loadBalancer.sticky.cookie.secure=true"
+        - "traefik.http.routers.whostname.tls=true"
+        - "traefik.docker.network=traefik-teste"
+        - "traefik.constraint-label=traefik-teste"
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+
+networks:
+  traefik-teste:
+    external: true

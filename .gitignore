@@ -1,0 +1,20 @@
+# Build output
+whostname
+
+# Go
+*.exe
+*.test
+*.out
+
+# Environment
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
